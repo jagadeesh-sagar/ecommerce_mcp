@@ -29,7 +29,7 @@ async def list_products() -> list:
     Maps to:  GET user/products/
     Access:   Public (no auth required)
     """
-    return await api_get("user/products/")
+    return await api_get("user/products/", require_auth=False)
 
 
 # ── 2. Get a single product by ID (public) ──────────────────────────────────
@@ -43,7 +43,7 @@ async def get_product(product_id: int) -> dict:
 
     :param product_id: Primary key of the product
     """
-    return await api_get(f"user/product/detail/{product_id}")
+    return await api_get(f"user/product/detail/{product_id}", require_auth=False)
 
 
 # ── 3. Search / filter products (public) ────────────────────────────────────
@@ -78,7 +78,7 @@ async def search_products(
     if price is not None:
         params["p"] = str(price)
 
-    return await api_get("user/product/search/", params=params)
+    return await api_get("user/product/search/", params=params, require_auth=False)
 
 
 # ── 4. Create a product (authenticated Seller only) ─────────────────────────
@@ -245,7 +245,7 @@ async def list_categories() -> list:
     Maps to:  GET user/product/categories/
     Access:   Public
     """
-    return await api_get("user/product/categories/")
+    return await api_get("user/product/categories/", require_auth=False)
 
 
 # ── 10. Create category (auth) ───────────────────────────────────────────────
@@ -288,7 +288,7 @@ async def list_brands() -> list:
     Maps to:  GET user/brand/
     Access:   Public
     """
-    return await api_get("user/brand/")
+    return await api_get("user/brand/", require_auth=False)
 
 
 # ── 12. Delete product  ⚠️  ENDPOINT MISSING IN DJANGO ───────────────────────
