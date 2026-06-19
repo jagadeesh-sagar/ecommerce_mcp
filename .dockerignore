@@ -1,0 +1,37 @@
+# .dockerignore — ecommerce_mcp
+# Prevents build context bloat and keeps secrets out of the image
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments (don't copy — Docker installs its own)
+venv/
+venv_linux/
+.venv/
+env/
+
+# Git
+.git/
+.gitignore
+
+# Local dev / test files
+test_*.py
+*.log
+*.tmp
+
+# Editor / OS noise
+.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# Secrets that should never be in the image
+.env
+.env.*
+*.token
+claude_desktop_config.json

@@ -3,10 +3,10 @@ import httpx
 from config import DJANGO_BASE_URL, API_TOKEN, TIMEOUT
 
 BASE_URL = DJANGO_BASE_URL.rstrip("/") + "/"
-PRODUCTS_PATH = "user/product/detail/1"
+PRODUCTS_PATH = "user/products/"
 
-API_TOKEN='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODMzNTY1LCJpYXQiOjE3NzU1Mzc1NjUsImp0aSI6IjZiOGJkNDczZjhjMjQxZmM4NjZkZDNmZTZhNGZiNjllIiwidXNlcl9pZCI6IjEiLCJyb2xlX21vZGVsIjoic2VsbGVyIn0.vVQODuk4xTzYdPuiGHfYbyEpF6o_iLVEJPmJt6ApEqU'
-
+# Token comes from config.py → env var API_TOKEN.
+# To test locally:  API_TOKEN=<your_token> python test_products.py
 
 def get_headers():
     headers = {
@@ -14,12 +14,9 @@ def get_headers():
         "Accept": "application/json",
         "role_model": "seller",
     }
-
-    # 🔥 CRITICAL FIX: send cookie manually
     if API_TOKEN:
         headers["Cookie"] = f"access={API_TOKEN}"
     print(headers)
-
     return headers
 
 

@@ -2,7 +2,13 @@
 server.py
 ---------
 FastMCP entry point for the ecommerce_mcp server.
-Start: python server.py  |  or: fastmcp run server.py:mcp
+
+Transport: Streamable HTTP  (not stdio)
+  This allows the server to run as a container behind Nginx and lets
+  FastMCP's get_http_headers() read the per-request Authorization header.
+
+Start locally:  python server.py
+In Docker:      CMD ["python", "server.py"]   (see Dockerfile)
 """
 
 import sys, os
@@ -50,11 +56,13 @@ from tools.customers import (
 mcp = FastMCP(
     name="ecommerce-mcp",
     instructions=(
-        "Tools for managing a Django e-commerce backend. "
-        "Public tools (no token needed): list_products, get_product, search_products, "
-        "list_categories, list_brands, ask_question. "
-        "All write operations and user-specific reads require a JWT Bearer token "
-        "set via the API_TOKEN environment variable."
+        "Tools for managing a Django e-commerce backend (chatram.in). "
+        "Authentication: the user's JWT token is automatically read from the "
+        "Authorization: Bearer <token> header sent by the frontend chatbot. "
+        "Public tools (no login needed): list_products, get_product, "
+        "search_products, list_categories, list_brands, ask_question. "
+        "All write operations and user-specific reads (cart, orders, wishlist, "
+        "addresses, reviews) require the user to be logged in."
     ),
 )
 
@@ -102,4 +110,13 @@ mcp.tool()(create_address)
 mcp.tool()(update_address)
 
 if __name__ == "__main__":
-    mcp.run()
+    # Streamable HTTP transport — runs as a proper HTTP server.
+    # Deployed at:  https://mcp.chatram.in/
+    # Nginx (mcp.chatram.in server block) proxies all traffic to this container.
+    # get_http_headers() reads Authorization: Bearer <JWT> per-request.
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=8001,
+        path="/",           # root path — the subdomain IS the MCP server
+    )
